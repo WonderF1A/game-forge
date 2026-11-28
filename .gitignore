@@ -1,0 +1,18 @@
+# 本机产物：扫盘结果含全盘绝对路径，绝不入库
+memory/inventory.json
+memory/INVENTORY.md
+memory/steam/
+memory/*.local.*
+logs/
+__pycache__/
+*.pyc
+
+# 第三方二进制（按 tools/README.md 自行下载）
+tools/*.exe
+tools/*.dll
+tools/pakstore.json
+
+# 项目产物
+slices/
+dist/
+vendor_local/

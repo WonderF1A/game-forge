@@ -1,0 +1,78 @@
+{
+  "$schema": "game-forge/scorecard/v1",
+  "version": "1.1.0",
+  "scale": 100,
+  "pass_threshold": 98,
+  "dimensions": [
+    { "id": "D1",  "name": "视觉完成度",   "weight": 15, "checks": ["no_flat_regions", "no_untextured", "no_default_material", "light_layers>=3", "art_pass_done"] },
+    { "id": "D2",  "name": "建模质量",     "weight": 12, "checks": ["silhouette_readable", "topology_usable", "uv_no_stretch", "bevels_present", "edge_wear", "not_primitive_kitbash"] },
+    { "id": "D3",  "name": "动画与手感",   "weight": 12, "checks": ["anticipation_impact_recovery", "coyote_time", "input_buffer", "hitstop", "no_foot_slide", "no_clipping"] },
+    { "id": "D4",  "name": "材质与光照",   "weight": 8,  "checks": ["pbr_values_sane", "key_fill_contrast", "no_flat_light", "ambient_present"] },
+    { "id": "D5",  "name": "特效与氛围",   "weight": 7,  "checks": ["vfx_layered", "particles_not_obscuring", "fog_volumetric_subtle", "fps_stable"] },
+    { "id": "D6",  "name": "关卡与空间",   "weight": 8,  "checks": ["three_depth_layers", "leading_lines", "walkable_readable", "no_dead_space"] },
+    { "id": "D7",  "name": "玩法与系统",   "weight": 8,  "checks": ["core_loop_30s", "feedback_closed_loop", "difficulty_curve"] },
+    { "id": "D8",  "name": "UI/UX",        "weight": 7,  "checks": ["hierarchy_clear", "contrast>=4.5", "eased_motion", "input_hints_correct", "no_occlusion_of_subject"] },
+    { "id": "D9",  "name": "音频",         "weight": 10, "checks": ["three_audio_layers", "loudness_lufs", "ducking", "randomized_variants", "no_clipping", "no_loop_seam"] },
+    { "id": "D10", "name": "叙事与世界观", "weight": 6,  "checks": ["premise_conflict_cost", "no_ai_tone", "naming_consistent", "environmental_storytelling"] },
+    { "id": "D11", "name": "性能与稳定",   "weight": 4,  "checks": ["fps_target_met", "no_memory_growth", "no_crash", "load_under_10s"] },
+    { "id": "D12", "name": "整合与可交付", "weight": 3,  "checks": ["one_click_launch", "save_works", "no_debug_ui", "package_shippable"] }
+  ],
+  "defects": [
+    { "id": "P01", "group": "G1视觉一致性", "name": "颜色突兀",                 "penalty": -4, "check": "palette_delta_e", "exception": "特殊场景：警示/毒雾/闪回/Boss异色，需Art Bible预登记" },
+    { "id": "P05", "group": "G1视觉一致性", "name": "能看到棱角的建模",         "penalty": -4, "check": "smooth_edge_angle>40deg", "exception": "低多边形风格/机械硬表面/晶体/方块世界，需Art Bible明写" },
+    { "id": "P14", "group": "G1视觉一致性", "name": "世界观中不存在的东西",     "penalty": -4, "check": "provenance.world_fit", "exception": "无（跨世界观必须剧情明写并有设定条目）" },
+    { "id": "P21", "group": "G1视觉一致性", "name": "风格不统一",               "penalty": -4, "check": "material_language_consistency", "exception": "双线叙事整体切换，不得同屏混乱" },
+
+    { "id": "P02", "group": "G2物理碰撞",   "name": "穿模或无碰撞箱",           "penalty": -4, "check": "capsule_overlap+mesh_collider_delta", "exception": "灵魂体/幽灵/穿墙技能/布料头发，需no_collide标记" },
+    { "id": "P03", "group": "G2物理碰撞",   "name": "空气墙",                   "penalty": -4, "check": "collider_without_renderer", "exception": "技能结界；围栏外必须有远景" },
+    { "id": "P04", "group": "G2物理碰撞",   "name": "有限地图",                 "penalty": -4, "check": "edge_screenshot_seam", "exception": "小世界：室内/箱庭，边界为可见实体" },
+    { "id": "P07", "group": "G2物理碰撞",   "name": "过快的移动",               "penalty": -4, "check": "speed_table", "exception": "位移技能/载具/快进演出" },
+    { "id": "P08", "group": "G2物理碰撞",   "name": "控制反了",                 "penalty": -4, "check": "control_dot>0.9", "exception": "无（仅允许玩家显式开启反转Y轴）" },
+    { "id": "P26", "group": "G2物理碰撞",   "name": "碰撞体碰到草不弯",         "penalty": -4, "check": "grass_vertex_react", "exception": "远景billboard层不参与" },
+
+    { "id": "P22", "group": "G3生命感",     "name": "没有风",                   "penalty": -4, "check": "wind_field_affects>=4", "exception": "室内需有替代动态(尘埃/烛火/窗帘)" },
+    { "id": "P23", "group": "G3生命感",     "name": "风吹不起落叶",             "penalty": -4, "check": "leaf_litter_dot_wind>0.8", "exception": "雪原/沙漠/无菌室需有对应地表粒子" },
+    { "id": "P24", "group": "G3生命感",     "name": "没有烟雾",                 "penalty": -4, "check": "smoke_or_volumetric_present", "exception": "极简风格需Art Bible登记无大气介质" },
+    { "id": "P25", "group": "G3生命感",     "name": "草不随风摇摆",             "penalty": -4, "check": "grass_wind_phase", "exception": "无" },
+    { "id": "P27", "group": "G3生命感",     "name": "泥土平整",                 "penalty": -4, "check": "terrain_height_std+ground_clutter", "exception": "铺装地面需接缝/磨损/污渍三层" },
+    { "id": "P10", "group": "G3生命感",     "name": "空气扰动没有做",           "penalty": -4, "check": "distortion_on_motion", "exception": "极小体量可降级为粒子拖尾，不能为零" },
+    { "id": "P18", "group": "G3生命感",     "name": "突然出现的东西",           "penalty": -4, "check": "spawn_transition>=120ms", "exception": "传送/读档有遮罩" },
+
+    { "id": "P06", "group": "G4反馈叙事",   "name": "不合时宜的声音",           "penalty": -4, "check": "audio_event_alignment", "exception": "躯体化/幻觉/反差喜剧，需剧情明写" },
+    { "id": "P09", "group": "G4反馈叙事",   "name": "不丝滑的动画",             "penalty": -4, "check": "easing+crossfade+foot_slide", "exception": "特写定格/慢动作/机械角色整体一致" },
+    { "id": "P11", "group": "G4反馈叙事",   "name": "劣质的水面反射",           "penalty": -4, "check": "fresnel+normal+half_res+sky_reflect", "exception": "风格化水面需整体一致" },
+    { "id": "P12", "group": "G4反馈叙事",   "name": "劣质的流体物理",           "penalty": -4, "check": "gravity+velocity_field+splash", "exception": "小水洼可用shader近似，需涟漪响应" },
+    { "id": "P13", "group": "G4反馈叙事",   "name": "不流动的水",               "penalty": -4, "check": "water_anim_delta>2%", "exception": "冰面/死水需叙事明写" },
+    { "id": "P15", "group": "G4反馈叙事",   "name": "没有发光特效",             "penalty": -4, "check": "emission+bloom_present", "exception": "纯写实日景可零发光" },
+    { "id": "P16", "group": "G4反馈叙事",   "name": "没有碰撞动画和音效",       "penalty": -4, "check": "hitstop+vfx+sfx_variants", "exception": "无" },
+    { "id": "P17", "group": "G4反馈叙事",   "name": "NPC不因玩家改变态度",      "penalty": -4, "check": "npc_attitude_state_machine", "exception": "功能NPC/傀儡，需设定明写无自主意识" },
+    { "id": "P19", "group": "G4反馈叙事",   "name": "脏话",                     "penalty": -4, "check": "profanity_regex", "exception": "粗人角色+高潮明写，仍建议零脏话" },
+    { "id": "P20", "group": "G4反馈叙事",   "name": "NPC台词与语域不符",        "penalty": -4, "check": "npc_register_match", "exception": "成长弧线/反讽，需角色点出不协调" }
+  ],
+  "hard_gates": [
+    "check_frame_fail",
+    "check_mesh_fail",
+    "crash_on_launch",
+    "core_loop_uncompletable",
+    "manual_config_required",
+    "unrecorded_external_asset",
+    "missing_evidence",
+    "defect_hit",
+    "missing_defect_table"
+  ],
+  "defect_rule": "任一条 P01–P27 HIT 即 NOT_PASS（-4 已超过 98 分的 2 分余量）；必须清零后再算加权总分。",
+  "bands": [
+    { "min": 98, "max": 100, "verdict": "pass",     "action": "deliver" },
+    { "min": 90, "max": 97,  "verdict": "near",     "action": "self_rework_once_then_report" },
+    { "min": 75, "max": 89,  "verdict": "reject",   "action": "self_rework_once_then_report" },
+    { "min": 0,  "max": 74,  "verdict": "fail",     "action": "self_rework_once_then_report" }
+  ],
+  "rework_policy": {
+    "mode": "self_rework_then_report",
+    "rounds_before_reporting": 1,
+    "rule": "先自己返工一轮（只改被扣分的项，不重做整体），重判后仍 <98 才向主人报告，并附最小改动清单。"
+  },
+  "evidence_required": true,
+  "scoring": "integer_per_dimension",
+  "reviewer": "independent_subagent_only"
+}

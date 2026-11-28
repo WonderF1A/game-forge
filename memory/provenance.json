@@ -1,0 +1,5 @@
+{
+  "schema": "game-forge/provenance/v1",
+  "note": "每个被复用的外部/本机资产都要有一条。delta 至少 2 项实质改动，否则算原样搬运（返工）。",
+  "entries": []
+}
